@@ -2850,7 +2850,7 @@ document.fonts&&document.fonts.load('16px "FTW Body Pixel"')})()</script>
 
   /* ================= ACCOUNTS (Cloudflare Worker API) ================= */
   const FTW_CLIENT = window.ftwDesktop ? 'app' : 'web';   // the browser / mobile version needs an unlocked account
-  const GAME_VERSION = '1.12.0';       // must match ftw-app/package.json "version"; the server refuses versions below MIN_CLIENT_VERSION
+  const GAME_VERSION = '1.12.1';       // must match ftw-app/package.json "version"; the server refuses versions below MIN_CLIENT_VERSION
   const API_BASE = 'https://ftw-server.minecraftmobileexplorer.workers.dev';   // ← change to your Worker URL, e.g. https://ftw-server.<you>.workers.dev
   const account = {username: '', token: '', codes: [], character: 0};
   try { account.token = localStorage.getItem('ftw-token') || ''; } catch(e){}
@@ -4182,7 +4182,7 @@ document.fonts&&document.fonts.load('16px "FTW Body Pixel"')})()</script>
       if (p.t === 'research') return '+' + p.n + ' RP';
       if (p.t === 'silver') return '+' + p.n + ' SILVER WRATHS';
       if (p.t === 'gun') return 'NEW GUN: ' + (TECH[p.id] ? TECH[p.id].name : p.id).toUpperCase();
-      if (p.t === 'wrap') return 'SECRET WRAP: ' + (window.wrapName ? wrapName(p.id) : p.id).toUpperCase();
+      if (p.t === 'wrap') return 'NEW WRAP: ' + (window.wrapName ? wrapName(p.id) : p.id).toUpperCase();
       return '';
     }
     function showCrates(r){
@@ -5619,10 +5619,10 @@ document.fonts&&document.fonts.load('16px "FTW Body Pixel"')})()</script>
       {id:'hellfire', sec:'secret', name:'Hellfire', desc:'Reach wave 30 in Endless.', pat:'hellfire'},
       {id:'plasma', sec:'secret', name:'Plasma', desc:'Win 10 PvP matches in a row.', pat:'plasma'},
       {id:'rust', sec:'secret', name:'Rust', desc:'Play 100 matches.', pat:'rust'},
-      {id:'harvest', sec:'limited', name:'Harvest', desc:'Pumpkin orange, gold and cranberry. Happy Thanksgiving.', tag:'CODE · ENDS NOV 30',
+      {id:'harvest', sec:'limited', name:'Harvest', desc:'Pumpkin orange, gold and cranberry. Happy Thanksgiving.', tag:'ENDED',
        ...R([[26,10,5],[70,30,14],[124,54,22],[188,94,30],[238,158,54],[255,214,120]], [[30,12,6],[92,18,22],[150,32,30],[196,60,40],[228,110,70]])},
-      {id:'candycane', sec:'limited', name:'Candy Cane', desc:'Red and white stripes for the holidays.', pat:'stripes', c:[[230,30,40],[250,245,240]], w:2, a:1},
-      {id:'frostbite', sec:'limited', name:'Frostbite', desc:'Ice blue with snow.', pat:'speck', c:[[120,190,235],[255,255,255]], k:.12, s:5},
+      {id:'candycane', sec:'limited', name:'Candy Cane', desc:'Red and white stripes for the holidays.', tag:'5% IN ENDLESS CRATES', pat:'stripes', c:[[230,30,40],[250,245,240]], w:2, a:1},
+      {id:'frostbite', sec:'limited', name:'Frostbite', desc:'Ice blue with snow.', tag:'CODE · DECEMBER', pat:'speck', c:[[120,190,235],[255,255,255]], k:.12, s:5},
       {id:'glitch', sec:'staff', name:'Glitch', desc:'For players who find and report bugs.', pat:'glitch'},
       {id:'mainframe', sec:'staff', name:'Mainframe', desc:'For testers and helpers.', pat:'circuit'},
       {id:'champion', sec:'staff', name:'Champion', desc:'For tournament winners.', pat:'shine'},
